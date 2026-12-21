@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Added
 
 - Superconducting - HMM active reset (`reset_type="active_hmm"` on `ResetMacro`, `BaseTransmon.reset_qubit_active_hmm`): a real-time clamped log-likelihood-ratio filter on the readout I quadrature that plays x180 when the belief in e is strong enough and stops once g is confirmed. The filter thresholds (`L_*`), `dead_time` and the step limit `max_attempts` are fields of `ResetMacro`; the blob statistics `mu_g`, `mu_e`, `sigma` are read from the readout pulse, for now only `DrachmaReadoutPulse` (#180).
+- `SteppedDepletionReadoutPulse`: a smoothed +A/-A/+A readout pulse that empties the resonator for both qubit states, for pulses of about 4/kappa to 5/kappa. Edge smoothness is set by `rise_time_ns`. Assumes one kappa for both states and a carrier halfway between the g and e resonator frequencies.
 
 ## [0.10.0] - 2026-12-16
 
